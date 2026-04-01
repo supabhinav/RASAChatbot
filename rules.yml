@@ -1,0 +1,23 @@
+# data/rules.yml
+version: "3.1"
+
+rules:
+
+# Rule 1: Always greet when user says hello
+- rule: say hello
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+# Rule 2: Always say bye when user says goodbye
+- rule: say bye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+# Rule 3: Fallback for unrecognized messages
+- rule: fallback
+  steps:
+  - intent: nlu_fallback
+  - action: utter_fallback
+

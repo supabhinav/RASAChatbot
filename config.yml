@@ -1,0 +1,49 @@
+# config.yml
+# यह file NLU pipeline configure करती है
+
+language: hi   # 'hi' = Hindi language code
+
+pipeline:
+- name: WhitespaceTokenizer
+    # Words को tokens में तोड़ता है
+
+- name: RegexFeaturizer
+    # Regular expressions से features निकालता है
+
+- name: LexicalSyntacticFeaturizer
+    # Words के आसपास के context से features
+
+- name: CountVectorsFeaturizer
+    # Word frequency से features बनाता है
+
+- name: CountVectorsFeaturizer
+  analyzer: char_wb
+  min_ngram: 1
+  max_ngram: 4
+    # Character-level features — Hindi के लिए जरूरी
+
+- name: DIETClassifier
+  epochs: 100
+    # Intent classify करता है
+
+- name: EntitySynonymMapper
+    # Entity synonyms handle करता है
+
+- name: ResponseSelector
+  epochs: 100
+
+- name: FallbackClassifier
+  threshold: 0.3
+    # 30% से कम confidence पर fallback
+
+policies:
+- name: MemoizationPolicy
+- name: RulePolicy
+- name: TEDPolicy
+- name: RulePolicy
+  core_fallback_threshold: 0.3
+  core_fallback_action_name: "utter_fallback"
+  enable_fallback_prediction: true
+  max_history: 5
+  epochs: 100
+assistant_id: 20260324-150845-clever-batter

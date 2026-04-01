@@ -1,0 +1,49 @@
+# data/stories.yml
+version: "3.1"
+
+stories:
+
+# Story 1: Simple greeting and goodbye
+- story: greeting and goodbye
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: goodbye
+  - action: utter_goodbye
+
+# Story 2: User asks about India-China
+- story: india china query
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: india_china_relations
+  - action: utter_india_china_relations
+
+# Story 3: User asks about India-Pakistan
+- story: india pakistan query
+  steps:
+  - intent: india_pakistan_relations
+  - action: utter_india_pakistan_relations
+
+# Story 4: Multiple geopolitical questions
+- story: multiple topics
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: geopolitics_definition
+  - action: utter_geopolitics_definition
+  - intent: united_nations
+  - action: utter_united_nations
+  - intent: goodbye
+  - action: utter_goodbye
+
+# Story 5: Russia Ukraine topic
+- story: russia ukraine discussion
+  steps:
+  - intent: russia_ukraine_war
+  - action: utter_russia_ukraine_war
+  #UN
+- story: ask UN
+  steps:
+    - intent: ask_un
+    - action: utter_ask_un

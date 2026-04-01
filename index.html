@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hindi Geo Chatbot</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: url("https://images.unsplash.com/photo-1526772662000-3f88f10405ff") no-repeat center center/cover;
+            height: 100vh;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.85);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chat-container {
+            width: 420px;
+            height: 600px;
+            background: #1e1e1e;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 20px black;
+        }
+
+        .chat-header {
+            background: #121212;
+            color: #00ffcc;
+            padding: 15px;
+            font-size: 18px;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .chat-box {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .user, .bot {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 10px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .user {
+            background: #00ffcc;
+            color: black;
+            margin-left: auto;
+        }
+
+        .bot {
+            background: #333;
+            color: white;
+            margin-right: auto;
+        }
+
+        .input-area {
+            display: flex;
+            border-top: 1px solid #333;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            outline: none;
+            background: #121212;
+            color: white;
+        }
+
+        button {
+            padding: 12px;
+            background: #00ffcc;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #00ccaa;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="overlay">
+    <div class="chat-container">
+        <div class="chat-header">🌍 हिंदी भू-राजनीति चैटबॉट</div>
+
+        <div id="chatBox" class="chat-box"></div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="अपना सवाल लिखें...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const RASA_URL = "http://localhost:5005/webhooks/rest/webhook";
+
+    function addMessage(message, sender) {
+        const chatBox = document.getElementById("chatBox");
+        const msgDiv = document.createElement("div");
+        msgDiv.className = sender;
+        msgDiv.innerText = message;
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById("userInput");
+        const message = input.value;
+
+        if (!message) return;
+
+        addMessage(message, "user");
+        input.value = "";
+
+        try {
+            const response = await fetch(RASA_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    sender: "user",
+                    message: message
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.length === 0) {
+                addMessage("मुझे इस प्रश्न का उत्तर नहीं पता।", "bot");
+            } else {
+                data.forEach(res => {
+                    addMessage(res.text, "bot");
+                });
+            }
+
+        } catch (error) {
+            addMessage("❌ Server से कनेक्ट नहीं हो पा रहा", "bot");
+        }
+    }
+</script>
+
+</body>
+</html>
